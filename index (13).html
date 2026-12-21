@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل ماراطون الوفاء | TRAIL - SCOUT AL WAFA</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #141c19;
+      --card-bg: #1d2622;
+      --card-border: rgba(232, 217, 181, 0.14);
+      --sand: #e8d9b5;
+      --amber: #c88a4b;
+      --amber-hover: #d89b5c;
+      --green: #2c4c3e;
+      --text-main: #f5f1e6;
+      --text-muted: #b8c0bc;
+      --error: #ef4444;
+      --success: #22c55e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top right, #21342c 0%, var(--bg-dark) 55%, #0f1513 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+      padding: 24px 16px 48px;
+    }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+    }
+
+    /* Header / Hero */
+    .hero {
+      background: linear-gradient(145deg, rgba(29, 38, 34, 0.95), rgba(20, 40, 34, 0.92));
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(200, 138, 75, 0.18);
+      color: var(--amber);
+      border: 1px solid rgba(200, 138, 75, 0.45);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.9rem, 5vw, 2.7rem);
+      font-weight: 900;
+      color: var(--sand);
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+    }
+
+    .hero .subtitle {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--amber);
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+      direction: ltr;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .info-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 12px 10px;
+    }
+
+    .info-item .label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .info-item .value {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .info-item.price {
+      background: rgba(200, 138, 75, 0.12);
+      border-color: rgba(200, 138, 75, 0.4);
+    }
+
+    .info-item.price .value {
+      color: var(--amber);
+    }
+
+    /* Card & Form */
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 20px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-title {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--sand);
+      margin-bottom: 6px;
+    }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero, .card {
+        padding: 22px 16px;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    label .req {
+      color: var(--amber);
+      margin-right: 3px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="tel"],
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 217, 181, 0.2);
+      background: rgba(15, 21, 19, 0.75);
+      color: var(--text-main);
+      font-size: 0.98rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(200, 138, 75, 0.22);
+    }
+
+    .radio-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .radio-option {
+      position: relative;
+    }
+
+    .radio-option input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .radio-option label {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(232, 217, 181, 0.2);
+      background: rgba(15, 21, 19, 0.6);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 700;
+    }
+
+    .radio-option input:checked + label {
+      background: rgba(200, 138, 75, 0.2);
+      border-color: var(--amber);
+      color: var(--sand);
+    }
+
+    .notice {
+      background: rgba(200, 138, 75, 0.1);
+      border: 1px dashed rgba(200, 138, 75, 0.45);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.88rem;
+      color: var(--sand);
+      margin: 20px 0 18px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 14px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--amber);
+      color: #141c19;
+      font-size: 1.08rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+
+    .btn-submit:hover {
+      background: var(--amber-hover);
+    }
+
+    .btn-submit:active {
+      transform: scale(0.99);
+    }
+
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: not-allowed;
+    }
+
+    .error-msg {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.15);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      display: none;
+    }
+
+    /* Success Card */
+    .success-box {
+      display: none;
+      text-align: center;
+      padding: 12px 4px;
+    }
+
+    .success-icon {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, 0.18);
+      border: 2px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .success-box h2 {
+      color: var(--sand);
+      margin-bottom: 8px;
+      font-size: 1.5rem;
+    }
+
+    .ticket {
+      background: rgba(15, 21, 19, 0.8);
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 18px 0;
+      text-align: right;
+    }
+
+    .ticket-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      font-size: 0.95rem;
+    }
+
+    .ticket-row:last-child {
+      border-bottom: none;
+    }
+
+    .ticket-row span:first-child {
+      color: var(--text-muted);
+    }
+
+    .ticket-row span:last-child {
+      font-weight: 700;
+      color: var(--sand);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid var(--amber);
+      color: var(--amber);
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      margin: 4px;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(200, 138, 75, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Hero -->
+    <header class="hero">
+      <div class="badge">التسجيلات مفتوحة للجميع</div>
+      <h1>ماراطون الوفاء</h1>
+      <div class="subtitle">TRAIL - SCOUT AL WAFA</div>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <span class="label">التاريخ</span>
+          <span class="value">27 ديسمبر</span>
+        </div>
+        <div class="info-item">
+          <span class="label">المكان</span>
+          <span class="value">طريق غابة تايوالت</span>
+        </div>
+        <div class="info-item">
+          <span class="label">المسافات</span>
+          <span class="value">6 كم | 10 كم</span>
+        </div>
+        <div class="info-item">
+          <span class="label">الفئة العمرية</span>
+          <span class="value">18 سنة فما فوق</span>
+        </div>
+        <div class="info-item price">
+          <span class="label">حقوق الاشتراك</span>
+          <span class="value">500 دج</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Form Card -->
+    <main class="card">
+      <div id="formSection">
+        <h2 class="card-title">استمارة التسجيل</h2>
+        <p class="card-desc">املأ معلوماتك بدقة لحجز مكانك في السباق. يتم إرسال البيانات مباشرة إلى سجل المنظمين.</p>
+
+        <div id="errorBox" class="error-msg"></div>
+
+        <form id="registrationForm" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="firstName">الاسم <span class="req">*</span></label>
+              <input type="text" id="firstName" name="firstName" placeholder="مثال: أحمد" required />
+            </div>
+
+            <div class="form-group">
+              <label for="lastName">اللقب <span class="req">*</span></label>
+              <input type="text" id="lastName" name="lastName" placeholder="مثال: بن علي" required />
+            </div>
+
+            <div class="form-group">
+              <label for="age">العمر (18 سنة فما فوق) <span class="req">*</span></label>
+              <input type="number" id="age" name="age" min="18" max="90" placeholder="مثال: 22" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">رقم الهاتف <span class="req">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="05 / 06 / 07 XX XX XX XX" required />
+            </div>
+
+            <div class="form-group full">
+              <label>المسافة المختارة <span class="req">*</span></label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="dist6" name="distance" value="6 كم" checked />
+                  <label for="dist6">6 كم</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="dist10" name="distance" value="10 كم" />
+                  <label for="dist10">10 كم</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label>هل شاركت من قبل في ماراطونات؟ <span class="req">*</span></label>
+              <div class="radio-group">
+                <div class="radio-option">
+                  <input type="radio" id="prevYes" name="previousParticipation" value="نعم" />
+                  <label for="prevYes">نعم</label>
+                </div>
+                <div class="radio-option">
+                  <input type="radio" id="prevNo" name="previousParticipation" value="لا" checked />
+                  <label for="prevNo">لا</label>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group full">
+              <label for="notes">ملاحظات إضافية (اختياري)</label>
+              <textarea id="notes" name="notes" rows="2" placeholder="أي ملاحظة صحية أو استفسار للمنظمين..."></textarea>
+            </div>
+          </div>
+
+          <div class="notice">
+            <strong>حقوق الاشتراك:</strong> 500 دينار جزائري (تُدفع عند تأكيد المشاركة أو يوم السباق).
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-submit">تأكيد التسجيل</button>
+        </form>
+      </div>
+
+      <!-- Success Confirmation -->
+      <div id="successSection" class="success-box">
+        <div class="success-icon">✓</div>
+        <h2>تم إرسال تسجيلك بنجاح!</h2>
+        <p class="card-desc">تم حفظ بياناتك وإرسالها إلى سجل تنظيم ماراطون الوفاء.</p>
+
+        <div class="ticket" id="ticketDetails"></div>
+
+        <button type="button" class="btn-secondary" id="copyBtn">نسخ بيانات التذكرة</button>
+        <button type="button" class="btn-secondary" id="newRegBtn">تسجيل مشارك آخر</button>
+      </div>
+    </main>
+
+    <footer>
+      فوج الوفاء الكشفي — ماراطون الوفاء (طريق غابة تايوالت)
+    </footer>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyL4xlkXG15r3X-dJR3lMY4OmXnQ_wxHGmztF987m2st_QeoYnwjhsHn42TB8xwY4LR/exec";
+
+    const form = document.getElementById("registrationForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const errorBox = document.getElementById("errorBox");
+    const formSection = document.getElementById("formSection");
+    const successSection = document.getElementById("successSection");
+    const ticketDetails = document.getElementById("ticketDetails");
+    const copyBtn = document.getElementById("copyBtn");
+    const newRegBtn = document.getElementById("newRegBtn");
+
+    let lastTicketText = "";
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.style.display = "block";
+    }
+
+    function hideError() {
+      errorBox.style.display = "none";
+      errorBox.textContent = "";
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideError();
+
+      const firstName = document.getElementById("firstName").value.trim();
+      const lastName = document.getElementById("lastName").value.trim();
+      const age = parseInt(document.getElementById("age").value, 10);
+      const phone = document.getElementById("phone").value.trim();
+      const distance = document.querySelector('input[name="distance"]:checked').value;
+      const previousParticipation = document.querySelector('input[name="previousParticipation"]:checked').value;
+      const notes = document.getElementById("notes").value.trim();
+
+      if (!firstName || !lastName || !phone) {
+        showError("يرجى ملء الاسم، اللقب، ورقم الهاتف.");
+        return;
+      }
+
+      if (isNaN(age) || age < 18) {
+        showError("عذراً، المشاركة مخصصة لمن هم في عمر 18 سنة فما فوق.");
+        return;
+      }
+
+      if (phone.replace(/\D/g, "").length < 9) {
+        showError("يرجى إدخال رقم هاتف صحيح.");
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "جاري الإرسال...";
+
+      const payload = {
+        firstName,
+        lastName,
+        age,
+        phone,
+        distance,
+        previousParticipation,
+        notes
+      };
+
+      try {
+        await fetch(SCRIPT_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+
+        const tempRef = "WF-" + Math.floor(1000 + Math.random() * 9000);
+        ticketDetails.innerHTML = `
+          <div class="ticket-row"><span>الاسم الكامل</span><span>${firstName} ${lastName}</span></div>
+          <div class="ticket-row"><span>العمر</span><span>${age} سنة</span></div>
+          <div class="ticket-row"><span>رقم الهاتف</span><span dir="ltr">${phone}</span></div>
+          <div class="ticket-row"><span>المسافة المختارة</span><span>${distance}</span></div>
+          <div class="ticket-row"><span>مشاركة سابقة</span><span>${previousParticipation}</span></div>
+          <div class="ticket-row"><span>حقوق الاشتراك</span><span>500 دج</span></div>
+          <div class="ticket-row"><span>رمز مرجعي</span><span>${tempRef}</span></div>
+        `;
+
+        lastTicketText =
+          `تأكيد تسجيل - ماراطون الوفاء
+` +
+          `الاسم: ${firstName} ${lastName}
+` +
+          `العمر: ${age} سنة
+` +
+          `الهاتف: ${phone}
+` +
+          `المسافة: ${distance}
+` +
+          `مشاركة سابقة: ${previousParticipation}
+` +
+          `السعر: 500 دج
+` +
+          `الرمز المرجعي: ${tempRef}`;
+
+        formSection.style.display = "none";
+        successSection.style.display = "block";
+      } catch (err) {
+        showError("حدث خطأ أثناء الاتصال بالخادم. يرجى المحاولة مرة أخرى.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "تأكيد التسجيل";
+      }
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(lastTicketText);
+        copyBtn.textContent = "تم النسخ ✓";
+        setTimeout(() => (copyBtn.textContent = "نسخ بيانات التذكرة"), 2000);
+      } catch {
+        alert(lastTicketText);
+      }
+    });
+
+    newRegBtn.addEventListener("click", () => {
+      form.reset();
+      successSection.style.display = "none";
+      formSection.style.display = "block";
+      hideError();
+    });
+  </script>
+</body>
+</html>
